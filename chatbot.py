@@ -1,276 +1,215 @@
-import tkinter as tk
+import customtkinter as ctk
 from datetime import datetime
 import random
 
 # ----------------------------
-# Data
+# Theme & Configuration
 # ----------------------------
+ctk.set_appearance_mode("dark")
+ctk.set_default_color_theme("blue")
 
-jokes = [
-    "Nhi yrr mera mn nhi h.",
-    "Kya aap bhoot pret aur bhatakti aatmao me vishwas rakhte hain?",
-    "Modi Modi Modi Modi!"
-]
-
-quotes = [
-    "Manzil ko bhula kar jiya to kya jeeya.",
-    "IAS ki padhai choooooorrrr doooooo.",
-    "Chain se sona hai to jaag jaiye.",
-    "25 din me paisa double."
-]
+# Spider-Man Theme Colors
+BG_COLOR = "#0B0C10"          # Dark background
+BOT_COLOR = "#1f3a5e"         # Spidey Blue
+USER_COLOR = "#a62626"        # Spidey Red
+TEXT_COLOR = "#FFFFFF"
 
 # ----------------------------
-# Bot Brain
+# Bot Brain (Spider-Man Persona)
 # ----------------------------
+class SpideyBrain:
+    def __init__(self):
+        self.jokes = [
+            "Why did Spider-Man cross the road? To get to the Daily Bugle!",
+            "What's Peter Parker's favorite month? Web-ruary!",
+            "What do you get when you cross Spider-Man with an ear of corn? A cob-web!",
+            "How does Spider-Man communicate? On the World Wide Web!"
+        ]
+        
+        self.quotes = [
+            "With great power, comes great responsibility.",
+            "No matter what I do, no matter how hard I try, the ones I love will always be the ones who pay.",
+            "I'm your friendly neighborhood Spider-Man!",
+            "Not everyone is meant to make a difference. But for me, the choice to lead an ordinary life is no longer an option.",
+            "Anyone can win a fight when the odds are easy! It's when the going's tough, when there seems to be no chance, that's when it counts!"
+        ]
 
-def get_bot_response(message):
+    def get_response(self, message):
+        msg = message.lower()
 
-    message = message.lower()
-
-    if "hi" in message or "hello" in message:
-        return "Ayo Friendy Friendy! How's doin?"
-
-    elif "your name" in message:
-        return "It's CodBot."
-
-    elif "bye" in message:
-        return "See you another day."
-
-    elif "time" in message:
-        return datetime.now().strftime("%H:%M:%S")
-
-    elif "date" in message:
-        return datetime.now().strftime("%d-%m-%Y")
-
-    elif "joke" in message:
-        return random.choice(jokes)
-
-    elif "python" in message:
-        return "Python is a high-level programming language."
-
-    elif "ai" in message:
-        return "AI enables machines to simulate human intelligence."
-
-    elif "motivate" in message:
-        return random.choice(quotes)
-
-    elif "thank" in message:
-        return "You're welcome!"
-
-    elif "do maths" in message:
-        return "I don't like maths."
-    
-    elif "good morning" in message:
-        return "shhh lemme sleep."
-    
-    elif 'good night' in message:
-        return "what's GOOD in it ?"
-
-    elif "help" in message:
-        return """
-Available Commands:
-
-- hi
-- hello
-- your name
-- time
-- date
-- joke
-- motivate me
-- python
-- ai
-- thank you
-- do maths
-- help
-- bye
-"""
-
-    else:
-        return "menn, I don't understand that."
-
+        if any(word in msg for word in ["hi", "hello", "hey", "sup"]):
+            return random.choice([
+                "Hey there! Your friendly neighborhood Spider-Man here!",
+                "*Thwip* Hey! What's up in New York today?",
+                "Sup! Just swinging by. How can I help?"
+            ])
+            
+        elif "your name" in msg or "who are you" in msg:
+            return "I'm Peter... I mean, I'm Spider-Man! Shhh, keep it a secret."
+            
+        elif "bye" in msg or "see you" in msg:
+            return "Catch ya later! *swings away on a web*"
+            
+        elif "time" in msg:
+            return f"My Spidey-Sense says it's {datetime.now().strftime('%I:%M %p')}. Time to stop some crime!"
+            
+        elif "date" in msg:
+            return f"Today is {datetime.now().strftime('%d-%m-%Y')}. A perfect day to save the city."
+            
+        elif "joke" in msg or "funny" in msg:
+            return random.choice(self.jokes)
+            
+        elif "motivate" in msg or "quote" in msg or "sad" in msg:
+            return random.choice(self.quotes)
+            
+        elif "web" in msg or "shoot" in msg:
+            return "*THWIP!* *THWIP!* Gotcha!"
+            
+        elif "villain" in msg or "goblin" in msg or "doc ock" in msg:
+            return "Don't mention them! My Spidey-Sense is tingling just thinking about those guys."
+            
+        elif "avengers" in msg or "stark" in msg or "iron man" in msg:
+            return "Mr. Stark is the best! I'm totally an Avenger now... well, almost."
+            
+        elif "help" in msg:
+            return "Need some Spidey assistance? Try saying:\n- hi\n- tell me a joke\n- motivate me\n- shoot a web\n- what time is it?"
+            
+        else:
+            return random.choice([
+                "My Spidey-Sense is tingling, but I have no idea what you just said.",
+                "Uh... I'm a bit tied up right now. Can you rephrase that?",
+                "Did J. Jonah Jameson tell you to say that? I don't get it."
+            ])
 
 # ----------------------------
-# Functions
+# Application UI
 # ----------------------------
+class SpideyChatApp(ctk.CTk):
+    def __init__(self):
+        super().__init__()
 
-def send_message():
+        self.title("Spider-Bot AI")
+        self.geometry("600x700")
+        self.configure(fg_color=BG_COLOR)
+        
+        self.brain = SpideyBrain()
 
-    message = message_entry.get()
+        # Layout Setup
+        self.grid_rowconfigure(0, weight=1)
+        self.grid_columnconfigure(0, weight=1)
 
-    if message.strip() == "":
-        return
+        # 1. Chat Area (Scrollable Frame)
+        self.chat_frame = ctk.CTkScrollableFrame(
+            self, 
+            fg_color="transparent",
+            scrollbar_button_color="#333333",
+            scrollbar_button_hover_color="#555555"
+        )
+        self.chat_frame.grid(row=0, column=0, padx=15, pady=(15, 5), sticky="nsew")
+        self.chat_frame.grid_columnconfigure(0, weight=1)
 
-    chat_area.insert(
-        tk.END,
-        f"You: {message}\n"
-    )
+        # 2. Input Area
+        self.input_frame = ctk.CTkFrame(self, fg_color="transparent")
+        self.input_frame.grid(row=1, column=0, padx=15, pady=(5, 15), sticky="ew")
+        self.input_frame.grid_columnconfigure(0, weight=1)
 
-    bot_response = get_bot_response(message)
+        self.message_entry = ctk.CTkEntry(
+            self.input_frame, 
+            placeholder_text="Type a message...",
+            height=45,
+            corner_radius=20,
+            font=("Helvetica", 14),
+            fg_color="#1A1A1A",
+            border_color="#333333"
+        )
+        self.message_entry.grid(row=0, column=0, padx=(0, 10), sticky="ew")
+        self.message_entry.bind("<Return>", lambda event: self.send_message())
 
-    chat_area.insert(
-        tk.END,
-        f"CodBot: {bot_response}\n\n"
-    )
+        self.send_btn = ctk.CTkButton(
+            self.input_frame, 
+            text="Send", 
+            width=80, 
+            height=45,
+            corner_radius=20,
+            font=("Helvetica", 14, "bold"),
+            fg_color=USER_COLOR,
+            hover_color="#7A1A1A",
+            command=self.send_message
+        )
+        self.send_btn.grid(row=0, column=1)
+        
+        self.clear_btn = ctk.CTkButton(
+            self.input_frame, 
+            text="Clear", 
+            width=80, 
+            height=45,
+            corner_radius=20,
+            font=("Helvetica", 14, "bold"),
+            fg_color="#333333",
+            hover_color="#111111",
+            command=self.clear_chat
+        )
+        self.clear_btn.grid(row=0, column=2, padx=(10, 0))
 
-    message_entry.delete(0, tk.END)
+        # Initialize with a greeting
+        self.add_message("Spider-Bot", "Hey! I'm Spider-Bot. What's the situation?", BOT_COLOR, "w")
 
-    message_entry.focus()
+    def add_message(self, sender, text, color, alignment):
+        # Container for the message to handle alignment
+        msg_container = ctk.CTkFrame(self.chat_frame, fg_color="transparent")
+        msg_container.grid(column=0, sticky="ew", pady=5)
+        msg_container.grid_columnconfigure(0, weight=1)
 
-    chat_area.see(tk.END)
+        # Message Bubble
+        bubble = ctk.CTkFrame(msg_container, fg_color=color, corner_radius=15)
+        
+        # Position left or right depending on sender
+        if alignment == "e":
+            bubble.grid(row=0, column=0, sticky="e", padx=(50, 5))
+        else:
+            bubble.grid(row=0, column=0, sticky="w", padx=(5, 50))
 
+        # Sender Name (Tiny text above message)
+        sender_label = ctk.CTkLabel(
+            bubble, 
+            text=sender, 
+            font=("Helvetica", 10, "bold"), 
+            text_color="#BBBBBB"
+        )
+        sender_label.pack(anchor="w" if alignment == "w" else "e", padx=12, pady=(5, 0))
 
-def enter_pressed(event):
-    send_message()
+        # Message Text
+        msg_label = ctk.CTkLabel(
+            bubble, 
+            text=text, 
+            font=("Helvetica", 14), 
+            text_color=TEXT_COLOR,
+            wraplength=400,
+            justify="left" if alignment == "w" else "right"
+        )
+        msg_label.pack(anchor="w" if alignment == "w" else "e", padx=12, pady=(0, 10))
+        
+        # Scroll to bottom
+        self.chat_frame._parent_canvas.yview_moveto(1.0)
 
+    def send_message(self):
+        user_msg = self.message_entry.get().strip()
+        if not user_msg:
+            return
 
-def clear_chat():
+        # 1. Show User Message
+        self.add_message("You", user_msg, USER_COLOR, "e")
+        self.message_entry.delete(0, 'end')
 
-    chat_area.delete(1.0, tk.END)
+        # 2. Get and Show Bot Response (with a slight delay for realism)
+        bot_reply = self.brain.get_response(user_msg)
+        self.after(500, lambda: self.add_message("Spider-Bot", bot_reply, BOT_COLOR, "w"))
 
-    chat_area.insert(
-        tk.END,
-        "CodBot: Chat cleared.\n\n"
-    )
+    def clear_chat(self):
+        for widget in self.chat_frame.winfo_children():
+            widget.destroy()
+        self.add_message("Spider-Bot", "Memory wiped! Let's start fresh. *Thwip*", BOT_COLOR, "w")
 
-
-# ----------------------------
-# Main Window
-# ----------------------------
-
-root = tk.Tk()
-
-root.title("CodBot - Rule Based Chatbot")
-root.geometry("700x550")
-root.configure(bg="#1e1e1e")
-
-# ----------------------------
-# Chat Frame
-# ----------------------------
-
-chat_frame = tk.Frame(
-    root,
-    bg="#1e1e1e"
-)
-
-chat_frame.pack(
-    padx=10,
-    pady=10,
-    fill=tk.BOTH,
-    expand=True
-)
-
-# Scrollbar
-
-scrollbar = tk.Scrollbar(chat_frame)
-
-scrollbar.pack(
-    side=tk.RIGHT,
-    fill=tk.Y
-)
-
-# Chat Area
-
-chat_area = tk.Text(
-    chat_frame,
-    bg="#252526",
-    fg="white",
-    insertbackground="white",
-    font=("Helvetica", 10),
-    wrap="word",
-    yscrollcommand=scrollbar.set
-)
-
-chat_area.pack(
-    side=tk.LEFT,
-    fill=tk.BOTH,
-    expand=True
-)
-
-scrollbar.config(
-    command=chat_area.yview
-)
-
-# Welcome Message
-
-chat_area.insert(
-    tk.END,
-    "CodBot: Welcome! I am CodBot.\nType 'help' to see available commands.\n\n"
-)
-
-# ----------------------------
-# Input Frame
-# ----------------------------
-
-input_frame = tk.Frame(
-    root,
-    bg="#1e1e1e"
-)
-
-input_frame.pack(
-    fill=tk.X,
-    padx=10,
-    pady=10
-)
-
-# Entry Box
-
-message_entry = tk.Entry(
-    input_frame,
-    width=50,
-    bg="#3c3c3c",
-    fg="white",
-    insertbackground="white",
-    font=("Helvetica", 10)
-)
-
-message_entry.pack(
-    side=tk.LEFT,
-    padx=5
-)
-
-message_entry.focus()
-
-# Send Button
-
-send_button = tk.Button(
-    input_frame,
-    text="Send",
-    command=send_message,
-    bg="#0e639c",
-    fg="black",
-    font=("rubintek", 10, "bold")
-)
-
-send_button.pack(
-    side=tk.LEFT,
-    padx=5
-)
-
-# Clear Button
-
-clear_button = tk.Button(
-    input_frame,
-    text="Clear",
-    command=clear_chat,
-    bg="#c0392b",
-    fg="black",
-    font=("rubintek", 10, "bold")
-)
-
-clear_button.pack(
-    side=tk.LEFT,
-    padx=5
-)
-
-# Enter Key Support
-
-message_entry.bind(
-    "<Return>",
-    enter_pressed
-)
-
-# ----------------------------
-# Run App
-# ----------------------------
-
-root.mainloop()
+if __name__ == "__main__":
+    app = SpideyChatApp()
+    app.mainloop()

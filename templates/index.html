@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spider-Bot AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-spider logo-icon"></i>
+                <h2>Spider-Bot</h2>
+            </div>
+            <p class="tagline">Your friendly neighborhood AI assistant.</p>
+            
+            <div class="feature-list">
+                <div class="feature-item">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>Lightning Fast</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-mask"></i>
+                    <span>Spidey Persona</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Secure Localhost</span>
+                </div>
+            </div>
+            
+            <button id="clearBtn" class="clear-btn">
+                <i class="fa-solid fa-trash"></i> Wipe Memory
+            </button>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main">
+            <header class="chat-header">
+                <div class="bot-info">
+                    <div class="bot-avatar">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Spider-Man_icon.svg/512px-Spider-Man_icon.svg.png" alt="Spidey">
+                    </div>
+                    <div class="bot-details">
+                        <h1>Spider-Man</h1>
+                        <span class="status"><span class="status-dot"></span> Online</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="chat-window" id="chatWindow">
+                <!-- Initial Message -->
+                <div class="message bot-message">
+                    <div class="message-content">
+                        Hey! I'm Spider-Bot. What's the situation?
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <form id="chatForm">
+                    <input type="text" id="userInput" placeholder="Type a message..." autocomplete="off" required>
+                    <button type="submit" id="sendBtn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
